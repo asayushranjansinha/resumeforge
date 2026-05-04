@@ -1,0 +1,206 @@
+/**
+ * Resume template — aligned with LaTeX extarticle resume (titlesec / fullpage style).
+ * Serif body, header table, \resumeSubheading-style blocks, section titlerule.
+ */
+
+.resume-document {
+  --resume-text: #000000;
+  --resume-muted: #000000;
+  --resume-accent: #000000;
+  --resume-rule: #000000;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Noto Serif", Georgia,
+    serif;
+  font-size: 11pt;
+  line-height: 1.35;
+  color: var(--resume-text);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Heading (tabular* style: name left, contact right) ---------- */
+.resume-document .resume-header {
+  width: 100%;
+  margin: 0 0 0.85rem;
+}
+
+.resume-document .resume-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  width: 100%;
+}
+
+.resume-document .resume-header-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--resume-accent);
+}
+
+.resume-document .resume-header-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+
+.resume-document .resume-header-right {
+  flex: 0 1 auto;
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+.resume-document .resume-header-row .resume-header-right {
+  margin-left: auto;
+}
+
+.resume-document .resume-header-label {
+  font-weight: 400;
+}
+
+/* Sections: \scshape + \large + \titlerule */
+.resume-document h2 {
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  margin: 0.35rem 0 0;
+  padding: 0 0 0.15rem;
+  border-bottom: 1px solid var(--resume-rule);
+  color: var(--resume-accent);
+}
+
+.resume-document section {
+  margin-top: 0.5rem;
+}
+
+.resume-document .resume-summary {
+  margin: 0.35rem 0 0;
+  text-align: justify;
+  font-size: 0.98rem;
+}
+
+/* \resumeSubheading: row1 bold L / plain R; row2 italic L / italic R */
+.resume-document .resume-subheading {
+  margin-top: 0.35rem;
+  width: 97%;
+  max-width: 100%;
+}
+
+.resume-document .resume-subheading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  width: 100%;
+}
+
+.resume-document .resume-subheading-row--primary .resume-sub-left {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.resume-document .resume-subheading-row--primary .resume-sub-right {
+  font-weight: 400;
+  font-size: 0.98rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.resume-document .resume-subheading-row--secondary .resume-sub-left {
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.resume-document .resume-subheading-row--secondary .resume-sub-right {
+  font-style: italic;
+  font-size: 0.95rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.resume-document .resume-sub-left {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.resume-document .resume-sub-right {
+  flex: 0 1 auto;
+}
+
+.resume-document ul {
+  margin: 0.2rem 0 0;
+  padding-left: 0;
+  list-style-position: outside;
+  list-style-type: disc;
+}
+
+.resume-document ul.resume-list-tight {
+  margin-left: 0;
+  padding-left: 1.15rem;
+}
+
+.resume-document li {
+  margin-bottom: 0.12rem;
+  font-size: 0.92rem;
+}
+
+.resume-document ul ul,
+.resume-document li ul {
+  list-style-type: circle;
+  margin-top: 0.15rem;
+  margin-bottom: 0.15rem;
+}
+
+.resume-document .resume-skill-line {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+}
+
+.resume-document .resume-skill-line strong {
+  font-weight: 700;
+}
+
+.resume-document .resume-project-item {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.resume-document .resume-project-item strong {
+  font-weight: 700;
+}
+
+.resume-document .resume-tech {
+  font-size: 0.88rem;
+  margin: 0.15rem 0 0;
+}
+
+.resume-document a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media print {
+  .resume-document {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-document h2 {
+    break-after: avoid;
+  }
+
+  .resume-document .resume-subheading,
+  .resume-document ul {
+    break-inside: avoid;
+  }
+}

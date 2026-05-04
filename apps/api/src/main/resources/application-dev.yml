@@ -1,0 +1,8 @@
+logging:
+  level:
+    com.resumeforge: DEBUG
+
+# BasicTeX / MacTeX install binaries here; IDE terminals often omit /etc/paths.d from PATH.
+app:
+  latex:
+    binary: /Library/TeX/texbin/pdflatex

@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - SPRING_PROFILES_ACTIVE=dev
+    volumes:
+      - resumeforge_data:/tmp/resumeforge
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
+    depends_on:
+      - api
+
+volumes:
+  resumeforge_data:

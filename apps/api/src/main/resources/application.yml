@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+logging:
+  level:
+    com.resumeforge: DEBUG
+
+spring:
+  application:
+    name: resumeforge-api
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 12MB
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+
+app:
+  version: 0.0.1-SNAPSHOT
+  latex:
+    # Use application-dev.yml or RF_LATEX_BINARY for a full path (e.g. macOS BasicTeX).
+    binary: ${RF_LATEX_BINARY:pdflatex}
+    timeout-seconds: 120
+    passes: 2
+  storage:
+    upload-dir: ${java.io.tmpdir}/resumeforge/uploads
+    output-dir: ${java.io.tmpdir}/resumeforge/outputs
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:3001
+  llm:
+    timeout-seconds: 90
+    free-provider: gemini_lite
+    claude:
+      base-url: https://api.anthropic.com
+      model: claude-3-5-sonnet-20241022
+    openai:
+      base-url: https://api.openai.com
+      model: gpt-4o-mini
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      # Gemini 3.x on Generative Language API (override via APP_LLM_GEMINI_MODEL_LITE / MODEL_FLASH)
+      model-lite: gemini-3.1-flash-lite-preview
+      model-flash: gemini-3-flash-preview
+      base-url: https://generativelanguage.googleapis.com/v1beta
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
